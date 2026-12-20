@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c35">
+  <meta name="description" content="A private resort escape in Taytay, Rizal. Discover Birds I View and check available day and night schedules.">
+  <title>Birds I View | A private escape in Taytay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Birds I View home"><span class="brand-mark">✳</span><span>BIRDS I VIEW<small>PRIVATE RESORT · TAYTAY</small></span></a>
+    <nav aria-label="Main navigation">
+      <a href="#about">The resort</a>
+      <a href="#availability">Availability</a>
+      <a href="#reviews">Guest notes</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="header-cta" href="#availability">PLAN YOUR STAY <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-image active"></div><div class="hero-image"></div><div class="hero-image"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-content wrap">
+        <p class="eyebrow light"><span></span> BIRDS I VIEW · YOUR PRIVATE RETREAT IN TAYTAY, RIZAL</p>
+        <h1>Take a moment.<br><em>Stay a little longer.</em></h1>
+        <p class="hero-copy">A beautiful pause from the everyday. Make room for slow mornings, memorable evenings, and moments together.</p>
+        <a class="button button-light" href="#availability">EXPLORE AVAILABILITY <span>↗</span></a>
+      </div>
+      <div class="hero-bottom wrap"><span>ILLUSTRATIVE IMAGERY</span><div class="slide-indicators" aria-label="Background image"><button class="active" aria-label="Show image 1"></button><button aria-label="Show image 2"></button><button aria-label="Show image 3"></button></div><span>SCROLL TO DISCOVER ↓</span></div>
+    </section>
+
+    <section class="intro section wrap" id="about">
+      <div class="intro-heading"><p class="eyebrow"><span></span> A LITTLE CLOSER TO PARADISE</p><h2>Some places just<br><em>feel different.</em></h2></div>
+      <div class="intro-copy"><p>Welcome to Birds I View, your own little escape in Taytay. A private space to slow down, reconnect, and make the kind of memories you’ll want to keep.</p><p>Whether it’s a sun-filled day with family or an evening under the stars, there’s always a reason to get away.</p><a class="text-link" href="#contact">GET TO KNOW US <span>↗</span></a></div>
+    </section>
+
+    <section class="experience">
+      <div class="experience-image" role="img" aria-label="Illustrative image of a tranquil pool surrounded by palms"></div>
+      <div class="experience-copy"><p class="eyebrow light"><span></span> THE ART OF GETTING AWAY</p><h2>All yours,<br><em>for a little while.</em></h2><p>Good company, a change of scenery, and time to simply be. This is your invitation to unwind, your way.</p><a class="text-link light-link" href="#availability">FIND YOUR MOMENT <span>↗</span></a><span class="image-note">ILLUSTRATIVE IMAGERY</span></div>
+    </section>
+
+    <section class="availability section" id="availability">
+      <div class="wrap">
+        <div class="section-top"><div><p class="eyebrow"><span></span> MAKE TIME FOR A GETAWAY</p><h2>Find your <em>moment.</em></h2></div><p>Choose a date to see day and night availability. Your next favorite memory starts here.</p></div>
+        <div class="booking-layout">
+          <div class="calendar-card">
+            <div class="calendar-header"><div><span class="mini-label">SELECT A DATE</span><h3 id="month-label"></h3></div><div class="month-controls"><button id="previous-month" aria-label="Previous month">←</button><button id="next-month" aria-label="Next month">→</button></div></div>
+            <div class="weekdays" aria-hidden="true"><span>SUN</span><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span></div>
+            <div class="calendar-grid" id="calendar" aria-label="Choose a date"></div>
+            <div class="calendar-legend"><span><i class="legend-dot"></i> SELECTED DATE</span><span>Dates shown in local time</span></div>
+          </div>
+          <aside class="schedule-card">
+            <p class="eyebrow"><span></span> YOUR SELECTED DATE</p><h3 id="selected-date">Choose a date</h3><p class="schedule-subtitle">Availability for your private escape</p>
+            <div class="slot"><div><span class="slot-icon">☼</span><div><strong>Daytime</strong><small>Enjoy the sunshine</small></div></div><span class="status" id="day-status">—</span></div>
+            <div class="slot"><div><span class="slot-icon">☾</span><div><strong>Nighttime</strong><small>Stay for the stars</small></div></div><span class="status" id="night-status">—</span></div>
+            <p class="schedule-note" id="availability-message">Checking availability…</p>
+            <a class="button button-dark" href="tel:+639502524819">INQUIRE ABOUT A STAY <span>↗</span></a>
+            <p class="booking-disclaimer">Availability is subject to confirmation. Please contact us to book.</p>
+            <button class="staff-toggle" id="staff-toggle" type="button" aria-expanded="false">Staff access +</button>
+            <form id="staff-form" hidden>
+              <label for="staff-password">Staff password</label><input id="staff-password" type="password" autocomplete="current-password" required>
+              <label for="staff-slot">Schedule</label><select id="staff-slot"><option value="day">Daytime</option><option value="night">Nighttime</option></select>
+              <label for="staff-state">Availability</label><select id="staff-state"><option value="true">Booked</option><option value="false">Available</option></select>
+              <button class="button button-dark" type="submit">UPDATE SCHEDULE <span>↗</span></button><p class="form-message" id="staff-message" role="status"></p>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews section wrap" id="reviews">
+      <div class="section-top"><div><p class="eyebrow"><span></span> THE STORIES WE SHARE</p><h2>Notes from <em>our guests.</em></h2></div><p>The best part of a getaway is the memories you take home. Share a little of yours with us.</p></div>
+      <div class="review-layout"><div id="review-list" class="review-list" aria-live="polite"><p class="empty-state">Guest stories will appear here.</p></div>
+        <form id="review-form" class="review-form"><h3>Leave a little note.</h3><p>We’d love to hear about your stay.</p><label for="review-name">YOUR NAME</label><input id="review-name" maxlength="60" required placeholder="How should we call you?"><label for="review-rating">YOUR RATING</label><select id="review-rating" required><option value="5">★★★★★ — Loved it</option><option value="4">★★★★☆ — Great</option><option value="3">★★★☆☆ — Good</option><option value="2">★★☆☆☆ — Fair</option><option value="1">★☆☆☆☆ — Could be better</option></select><label for="review-message">YOUR EXPERIENCE</label><textarea id="review-message" maxlength="500" required placeholder="Tell us about your stay..." rows="3"></textarea><button class="button button-dark" type="submit">SHARE YOUR EXPERIENCE <span>↗</span></button><p class="form-message" id="review-message-status" role="status"></p></form></div>
+    </section>
+    <section class="contact" id="contact"><div class="wrap contact-inner"><div><p class="eyebrow light"><span></span> YOUR ESCAPE AWAITS</p><h2>Let’s make it <em>memorable.</em></h2><p>Have a date in mind? We’d love to hear from you.</p></div><div class="contact-details"><span>GET IN TOUCH</span><a href="tel:+639502524819">0950 252 4819 ↗</a><a href="https://www.facebook.com/Birds-I-View-Resort-TaytayRizal-148359128641356/" target="_blank" rel="noopener noreferrer">Find us on Facebook ↗</a><p>Cabrera Road, Brgy. Dolores<br>Taytay, Rizal</p></div></div></section>
+  </main>
+  <footer><div class="wrap footer-inner"><a class="brand footer-brand" href="#home"><span class="brand-mark">✳</span><span>BIRDS I VIEW<small>PRIVATE RESORT · TAYTAY</small></span></a><p>YOUR OWN LITTLE ESCAPE, CLOSE TO HOME.</p><a href="#home">BACK TO TOP ↑</a></div><div class="wrap footer-bottom"><span>© <span id="year"></span> BIRDS I VIEW RESORT</span><span>MADE FOR MOMENTS THAT MATTER</span></div></footer>
+</body>
+</html>
