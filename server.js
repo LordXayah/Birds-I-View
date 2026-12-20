@@ -56,9 +56,9 @@ function validDate(date) {
 
 function authorized(password) {
   if (!staffPassword || typeof password !== 'string') return false;
-  const expected = crypto.createHash('sha256').update(staffPassword).digest();
-  const actual = crypto.createHash('sha256').update(password).digest();
-  return crypto.timingSafeEqual(expected, actual);
+  const expected = Buffer.from(staffPassword);
+  const actual = Buffer.from(password);
+  return expected.length === actual.length && crypto.timingSafeEqual(expected, actual);
 }
 
 const server = http.createServer(async (req, res) => {
