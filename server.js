@@ -102,7 +102,11 @@ const server = http.createServer(async (req, res) => {
       return send(res, 404, { error: 'Not found.' });
     }
     if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, { error: 'Method not allowed.' });
-    const files = { '/': ['index.html', 'text/html'], '/faq': ['faq.html', 'text/html'], '/style.css': ['style.css', 'text/css'], '/responsive.css': ['responsive.css', 'text/css'], '/app.js': ['app.js', 'text/javascript'], '/navigation.js': ['navigation.js', 'text/javascript'] };
+    if (url.pathname === '/faq') {
+      res.writeHead(302, { Location: '/#faq' });
+      return res.end();
+    }
+    const files = { '/': ['index.html', 'text/html'], '/style.css': ['style.css', 'text/css'], '/responsive.css': ['responsive.css', 'text/css'], '/app.js': ['app.js', 'text/javascript'] };
     const file = files[url.pathname];
     if (!file) return send(res, 404, { error: 'Not found.' });
     const content = await fs.readFile(path.join(publicDir, file[0]));
