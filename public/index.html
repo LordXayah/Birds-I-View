@@ -10,18 +10,30 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/responsive.css">
   <script src="/app.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Birds I View home"><span class="brand-mark">✳</span><span>BIRDS I VIEW<small>PRIVATE RESORT · TAYTAY</small></span></a>
-    <nav aria-label="Main navigation">
+    <nav class="desktop-nav" aria-label="Main navigation">
       <a href="#about">The resort</a>
       <a href="#availability">Availability</a>
       <a href="#reviews">Guest notes</a>
+      <a href="/faq">FAQs</a>
       <a href="#contact">Contact</a>
     </nav>
     <a class="header-cta" href="#availability">PLAN YOUR STAY <span>↗</span></a>
+    <details class="mobile-menu">
+      <summary>Menu</summary>
+      <nav aria-label="Mobile navigation">
+        <a href="#about">The resort</a>
+        <a href="#availability">Availability</a>
+        <a href="#reviews">Guest notes</a>
+        <a href="/faq">FAQs</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </details>
   </header>
 
   <main>
@@ -83,6 +95,7 @@
     </section>
     <section class="contact" id="contact"><div class="wrap contact-inner"><div><p class="eyebrow light"><span></span> YOUR ESCAPE AWAITS</p><h2>Let’s make it <em>memorable.</em></h2><p>Have a date in mind? We’d love to hear from you.</p></div><div class="contact-details"><span>GET IN TOUCH</span><a href="tel:+639502524819">0950 252 4819 ↗</a><a href="https://www.facebook.com/Birds-I-View-Resort-TaytayRizal-148359128641356/" target="_blank" rel="noopener noreferrer">Find us on Facebook ↗</a><p>Cabrera Road, Brgy. Dolores<br>Taytay, Rizal</p></div></div></section>
   </main>
-  <footer><div class="wrap footer-inner"><a class="brand footer-brand" href="#home"><span class="brand-mark">✳</span><span>BIRDS I VIEW<small>PRIVATE RESORT · TAYTAY</small></span></a><p>YOUR OWN LITTLE ESCAPE, CLOSE TO HOME.</p><a href="#home">BACK TO TOP ↑</a></div><div class="wrap footer-bottom"><span>© <span id="year"></span> BIRDS I VIEW RESORT</span><span>MADE FOR MOMENTS THAT MATTER</span></div></footer>
+  <footer><div class="wrap footer-inner"><a class="brand footer-brand" href="#home"><span class="brand-mark">✳</span><span>BIRDS I VIEW<small>PRIVATE RESORT · TAYTAY</small></span></a><p>YOUR OWN LITTLE ESCAPE, CLOSE TO HOME.</p><a href="/faq">FAQs</a><a href="#home">BACK TO TOP ↑</a></div><div class="wrap footer-bottom"><span>© <span id="year"></span> BIRDS I VIEW RESORT</span><span>MADE FOR MOMENTS THAT MATTER</span></div></footer>
+  <script src="/navigation.js" defer></script>
 </body>
 </html>
