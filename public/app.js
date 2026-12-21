@@ -139,6 +139,19 @@ function showSlide(index) {
 indicators.forEach((button, index) => button.addEventListener('click', () => showSlide(index)));
 showSlide(0);
 if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => showSlide((slide + 1) % slides.length), 5000);
+const galleryDialog = $('.gallery-dialog');
+document.querySelectorAll('.gallery-item').forEach(button => button.addEventListener('click', () => {
+  const image = button.querySelector('img');
+  const preview = galleryDialog.querySelector('img');
+  preview.src = image.src;
+  preview.alt = image.alt;
+  $('.gallery-caption').textContent = image.alt;
+  galleryDialog.showModal();
+}));
+$('.gallery-close').addEventListener('click', () => galleryDialog.close());
+galleryDialog.addEventListener('click', event => {
+  if (event.target === galleryDialog) galleryDialog.close();
+});
 $('#year').textContent = new Date().getFullYear();
 renderCalendar();
 renderSchedule();

@@ -107,10 +107,12 @@ const server = http.createServer(async (req, res) => {
       return res.end();
     }
     const files = { '/': ['index.html', 'text/html'], '/style.css': ['style.css', 'text/css'], '/responsive.css': ['responsive.css', 'text/css'], '/app.js': ['app.js', 'text/javascript'] };
-    const file = files[url.pathname];
+    const imageNames = ['Day 1.JPG', 'Day 2.JPG', ...[3, 4, 5, 6, 7, 9, 10, 11, 12, 13].map(number => `Day ${number}.jpg`), ...[1, 2, 3, 4].map(number => `Night ${number}.jpg`), 'LOGO.JPG'];
+    const image = imageNames.find(name => url.pathname === `/Images/${encodeURIComponent(name)}`);
+    const file = image ? [path.join('Images', image), 'image/jpeg'] : files[url.pathname];
     if (!file) return send(res, 404, { error: 'Not found.' });
     const content = await fs.readFile(path.join(publicDir, file[0]));
-    res.writeHead(200, { 'Content-Type': `${file[1]}; charset=utf-8`, 'X-Content-Type-Options': 'nosniff' });
+    res.writeHead(200, { 'Content-Type': image ? file[1] : `${file[1]}; charset=utf-8`, 'X-Content-Type-Options': 'nosniff' });
     res.end(req.method === 'HEAD' ? undefined : content);
   } catch (error) {
     console.error(error);
